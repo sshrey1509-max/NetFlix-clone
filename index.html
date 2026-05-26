@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing:border-box;
+        }
+
+        header {
+            background-image: url("backimg.jpg");
+            height: 100vh;
+            width: 100%;
+            background-size: cover;
+            position: relative;
+        }
+
+        body {
+            background-color: black;
+            color: white
+        }
+
+        header .box {
+            height: 100vh;
+            width: 100%;
+            background-color: black;
+            background: rgba(0, 0, 0, 0.55);
+            position: absolute;
+            z-index: 1;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            max-width: 90%;
+            margin: auto;
+            height: 70px;
+            /* background-color: blue; */
+            top: 20px;
+            z-index: 10;
+            padding: 0 40px;
+        }
+
+        nav img {
+            position: relative;
+            z-index: 20;
+        }
+
+        .btn {
+            padding: 6px 18px;
+            background-color: transparent;
+            border: 1px solid #b5aeae;
+            color: #ffffff;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            border-color: #ffffff;
+        }
+
+        nav>div {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            /* background-color: #578aa9; */
+        }
+
+
+
+        .btn-sign {
+            background-color: #e50914;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: Arial, Helvetica, sans-serif;
+            cursor: pointer;
+        }
+
+
+
+        .box {
+            padding: 0 1.5rem;
+           
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 650px;
+            height: 100%;
+            margin: auto;
+            color: white;
+            z-index: 10;
+            position: relative;
+            height: 80vh;
+            gap: 10px;
+        }
+
+        .content> :nth-child(1) {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            text-align: center;
+
+            font-family: Arial, Helvetica;
+            font-weight: bolder;
+        }
+
+        .content> :nth-child(2) {
+            font-weight: 500;
+            font-family: sans-serif;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 25px;
+
+        }
+
+        .content> :nth-child(3) {
+            font-family: sans-serif;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            height: 55px;
+            width: auto;
+
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .search-2 {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+            /* background-color: #2754af; */
+        }
+
+        .search input {
+            width: 380px;
+            padding: 18px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            outline: none;
+        }
+          .search-2 input {
+            width: 500px;
+            padding: 21px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            outline: none;
+        }
+
+        .btn-start {
+            background-color: rgb(229, 9, 20);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 18px 22px;
+            font-size: 18px;
+            font-weight: 500;
+            gap: 15px;
+        }
+        .btn-start-2 {
+            background-color: rgb(229, 9, 20);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 190px;
+            /* margin:5px; */
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 18px 22px;
+            font-size: 22px;
+            font-weight: 500;
+            gap: 15px;
+        }
+
+        .btn-start:hover {
+            background-color: #c11119;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            font-family: Arial, Helvetica;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .faq {
+            background-color: black;
+            color: white;
+            padding: 60px 12%;
+        }
+
+
+        .faq-box {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #2d2d2d;
+            padding: 24px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 22px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-box:hover {
+            background-color: #414141;
+        }
+
+        .plus {
+            font-size: 32px;
+            font-weight: 200;
+        }
+
+        .footer {
+            background-color: black;
+            color: #b3b3b3;
+            padding: 60px 12%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .footer a {
+            color: #b3b3b3;
+            font-size: 14px;
+        }
+
+        .questions {
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+           justify-content:space-between;
+           flex-wrap:wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links ul { 
+            list-style: none;
+            flex: 1;
+            min-width:180px;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer .btn {
+            margin-top: 10px;
+        }
+
+        .country {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .captcha {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #8c8c8c;
+        }
+
+        .footer-top {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-top p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: white;
+        }
+
+        .footer-top .search {
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="box"></div>
+        <nav>
+            <img src="logo.jpg" alt="Netflix logo" class="logo">
+
+            <div>
+                <button class="btn">🌐 English </button>
+                <button class="btn-sign">Sign In</button>
+            </div>
+        </nav>
+        <div class="content">
+            <span>Unlimited movies, shows, and more</span>
+            <span>Starts at ₹149. Cancel at any time.</span>
+            <span>Ready to watch? Enter your email to create or restart your membership.</span>
+
+            <div class="search">
+                <input type="email" placeholder="Email address">
+                <button class="btn-start">Get Started ></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="faq">
+        <div class="section-title">Frequently Asked Questions</div>
+
+        <div class="faq-box">
+            <span>What is Netflix?</span>
+            <span class="plus">+</span>
+        </div>
+
+        <div class="faq-box">
+            <span>How much does Netflix cost?</span>
+            <span class="plus">+</span>
+        </div>
+
+        <div class="faq-box">
+            <span>Where can I watch?</span>
+            <span class="plus">+</span>
+        </div>
+
+        <div class="faq-box">
+            <span>How do I cancel?</span>
+            <span class="plus">+</span>
+        </div>
+
+        <div class="faq-box">
+            <span>What can I watch on Netflix?</span>
+            <span class="plus">+</span>
+        </div>
+
+        <div class="faq-box">
+            <span>Is Netflix good for kids?</span>
+            <span class="plus">+</span>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+
+        <div class="footer-top">
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+            <div class="search-2">
+                <input type="email" placeholder="Email address">
+                <button class="btn-start-2">Get Started ></button>
+            </div>
+        </div>
+
+        <p class="questions">Questions? Call <a href="#">000-800-919-1743</a></p>
+
+        <div class="footer-links">
+
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Investor Relations</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Speed Test</a></li>
+            </ul>
+
+            <ul>
+                <li><a href="#">Help Centre</a></li>
+                <li><a href="#">Jobs</a></li>
+                <li><a href="#">Cookie Preferences</a></li>
+                <li><a href="#">Legal Notices</a></li>
+            </ul>
+
+            <ul>
+                <li><a href="#">Account</a></li>
+                <li><a href="#">Ways to Watch</a></li>
+                <li><a href="#">Corporate Information</a></li>
+                <li><a href="#">Only on Netflix</a></li>
+            </ul>
+
+            <ul>
+                <li><a href="#">Media Centre</a></li>
+                <li><a href="#">Terms of Use</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+
+        </div>
+
+        <button class="btn">🌐 English</button>
+
+        <p class="country">Netflix India</p>
+
+        <p class="captcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a bot.
+            <a href="#">Learn more.</a>
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
